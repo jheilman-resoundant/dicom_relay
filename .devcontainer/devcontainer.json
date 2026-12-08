@@ -1,0 +1,19 @@
+{
+  "name": "DICOM relay (Linux)",
+  "build": { "dockerfile": "Dockerfile" },
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-vscode.cpptools", "ms-vscode.cmake-tools"],
+      "settings": {
+        "cmake.buildDirectory": "${workspaceFolder}/build-linux",
+        "cmake.generator": "Ninja",
+        "cmake.configureSettings": { "CMAKE_BUILD_TYPE": "Release" }
+      }
+    }
+  },
+  "postCreateCommand": "cmake -S . -B build-linux -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build-linux",
+  "forwardPorts": [15002],
+  "portsAttributes": {
+    "15002": { "label": "DICOM relay listener", "onAutoForward": "notify" }
+  }
+}
